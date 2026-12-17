@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+test_out/
+settings.json
+*.user
+.vs/
+*.mp4
+*.mov
