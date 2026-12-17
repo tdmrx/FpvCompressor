@@ -803,9 +803,23 @@ public class MainForm : Form
         btnAdd.Enabled = btnRemove.Enabled = btnClear.Enabled = !r;
     }
 
+    /// <summary>ffmpeg/ffprobe next to the exe win; otherwise the first match in PATH; otherwise null.</summary>
+    static string? FindTool(string name)
+    {
+        var local = Path.Combine(AppContext.BaseDirectory, name + ".exe");
+        if (File.Exists(local)) return local;
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            try { var p = Path.Combine(dir.Trim().Trim('"'), name + ".exe"); if (File.Exists(p)) return p; } catch { }
+        }
+        return null;
+    }
+
+    static string Tool(string name) => FindTool(name) ?? name;
+
     static async Task<double> ProbeDurationAsync(string file)
     {
-        var psi = new ProcessStartInfo("ffprobe", $"-v error -show_entries format=duration -of default=nw=1:nk=1 \"{file}\"")
+        var psi = new ProcessStartInfo(Tool("ffprobe"),$"-v error -show_entries format=duration -of default=nw=1:nk=1 \"{file}\"")
         { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
         using var p = Process.Start(psi)!;
         var o = await p.StandardOutput.ReadToEndAsync();
@@ -841,6 +855,11 @@ public class MainForm : Form
     {
         var pending = lvQueue.Items.Cast<ListViewItem>().Where(i => !IsDone(i)).ToList();
         if (pending.Count == 0) { MessageBox.Show(Loc.QueueEmpty, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        if (FindTool("ffmpeg") == null || FindTool("ffprobe") == null)
+        {
+            MessageBox.Show(Loc.FfmpegMissing, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
         var s = ReadSettings();
         double? st, en;
         try
@@ -904,7 +923,7 @@ public class MainForm : Form
         Log($"=== {Path.GetFileName(input)} -> {output}");
         Log("ffmpeg " + string.Join(" ", args.Select(FfmpegArgs.Quote)));
 
-        var psi = new ProcessStartInfo("ffmpeg")
+        var psi = new ProcessStartInfo(Tool("ffmpeg"))
         {
             RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
             StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8,

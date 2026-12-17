@@ -20,18 +20,37 @@ The app keeps the audio track by default. Telegram shows a video without audio a
 ## Requirements
 
 - Windows 10 or 11, x64.
-- `ffmpeg` and `ffprobe` in `PATH`.
+- ffmpeg (see below).
 - .NET 10 Desktop Runtime. You do not need it if you use the self-contained build.
-- For the GPU tab: an AMD GPU and an ffmpeg build with `hevc_amf`. The CPU tab works on any PC.
+- For the GPU tab: an AMD GPU. The CPU tab works on any PC.
 
 ## Download
 
-Open the [Actions](../../actions) tab and select the last successful run. Each run has two zip files:
+Download the latest version from the [Releases](../../releases/latest) page. Each release has two zip files:
 
-- `FpvCompressor-<version>-win-x64.zip` is small and needs the .NET 10 Desktop Runtime.
+- `FpvCompressor-<version>-win-x64.zip` is small and needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
 - `FpvCompressor-<version>-win-x64-selfcontained.zip` is about 50 MB and runs without .NET.
 
-If a version tag exists, the same files are on the [Releases](../../releases) page.
+## ffmpeg
+
+The app does not include ffmpeg. It needs `ffmpeg.exe` and `ffprobe.exe`. The app looks for them in this order:
+
+1. The folder of `FpvCompressor.exe`.
+2. The folders in `PATH`.
+
+If the app cannot find them, it shows a message when you click "Compress".
+
+To install ffmpeg:
+
+1. Download a Windows build. Use one of these:
+   - [gyan.dev](https://www.gyan.dev/ffmpeg/builds/): `ffmpeg-release-essentials.zip`.
+   - [BtbN FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases): `ffmpeg-master-latest-win64-gpl.zip`.
+2. Open the zip and find the `bin` folder.
+3. Copy `ffmpeg.exe` and `ffprobe.exe` next to `FpvCompressor.exe`. Or add the `bin` folder to `PATH`.
+
+You can also install ffmpeg with `winget install Gyan.FFmpeg`. This command adds ffmpeg to `PATH`.
+
+Both builds support the AMD GPU encoder (`hevc_amf`).
 
 ## Usage
 
@@ -84,7 +103,7 @@ The GPU is about 10 times faster than the CPU. At the same file size, the CPU gi
 dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 ```
 
-GitHub Actions builds both zip files on each push to `main`. To make a release, push a tag:
+GitHub Actions builds both zip files on each push to `main`. To publish them on the Releases page, push a version tag:
 
 ```
 git tag v1.0.0

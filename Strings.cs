@@ -134,6 +134,9 @@ public static class Loc
     public static string QueueEmpty => P("Черга порожня — додайте файли.", "The queue is empty — add some files.");
     public static string BadTrim => P("Некоректний час обрізки. Формат: секунди (2.5) або гг:хх:сс; «до» має бути більше за «від».",
                                       "Invalid trim time. Format: seconds (2.5) or hh:mm:ss; \"to\" must be greater than \"from\".");
+    public static string FfmpegMissing => P(
+        "Не знайдено ffmpeg.exe або ffprobe.exe.\n\nПокладіть обидва файли поруч з FpvCompressor.exe або додайте їхню папку в PATH.\n\nЗавантажити ffmpeg для Windows: https://www.gyan.dev/ffmpeg/builds/ (release essentials) або https://github.com/BtbN/FFmpeg-Builds/releases",
+        "ffmpeg.exe or ffprobe.exe not found.\n\nPut both files next to FpvCompressor.exe, or add their folder to PATH.\n\nDownload ffmpeg for Windows: https://www.gyan.dev/ffmpeg/builds/ (release essentials) or https://github.com/BtbN/FFmpeg-Builds/releases");
     public static string BadOutDir => P("Неможливо використати папку виводу.", "Cannot use the output folder.");
     public static string LogStartFail(string err) => P("Помилка запуску ffmpeg: ", "Failed to start ffmpeg: ") + err;
     public static string LogCancelled => P("Скасовано, частковий файл видалено.", "Cancelled, partial file deleted.");
