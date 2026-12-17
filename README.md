@@ -1,8 +1,28 @@
 # FPV Compressor
 
-FPV Compressor is a Windows app that compresses FPV video to H.265 (HEVC) with ffmpeg. The main use is analog DVR recordings from FPV goggles. These files are large because the recorder saves MJPEG, and the analog picture is full of noise.
+FPV Compressor is a Windows app that compresses FPV video to H.265 (HEVC) with ffmpeg. The main use is analog DVR recordings from FPV goggles. Many goggle DVRs save MJPEG, and the analog picture is full of noise. Thus a few minutes of flight can take hundreds of megabytes. FPV Compressor makes these files 2 to 15 times smaller, so you can store them or send them in Telegram.
 
 ![FPV Compressor window](docs/screenshot.png)
+
+## Goggles and DVRs
+
+The app reads any video file that ffmpeg can read. Thus it works with DVR recordings from most FPV goggles, receivers and DVR modules. Some examples:
+
+- Skyzone: SKY04X Pro, SKY04O Pro, SKY04X V2, SKY04O, SKY04L V2, SKY03X, SKY03O, SKY02X, SKY02O.
+- Fat Shark: Dominator HDO2, HDO2.1, Scout.
+- Eachine: EV800D, EV300O, EV200D.
+- Other analog goggles: Aomway Commander, Orqa FPV.One, BetaFPV VR03, Emax Transporter.
+- External DVR modules and analog receivers with a DVR.
+- Digital systems: DJI Goggles, Walksnail Avatar, HDZero. Their files are already compressed, so the size gain is smaller. Use trim to cut clips from them.
+
+The presets come from tests on one analog DVR recording: `.mov`, MJPEG, 720×576, 50 fps. The list above is not a list of tested devices. If a file from your goggles does not work, open an issue and attach a short sample.
+
+Typical tasks:
+
+- Compress FPV DVR footage to send it in Telegram, Discord or WhatsApp.
+- Reduce the size of an FPV goggles recording before you upload it to YouTube or a cloud drive.
+- Cut the crash, the best part of a freestyle run or a long-range flight from a long DVR file.
+- Convert MJPEG `.mov` or `.avi` DVR files to H.265 `.mp4`.
 
 ## Features
 
